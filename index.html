@@ -3,30 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>刘舒蕊作品集 | 创意策划 / 广告文案 / 内容运营</title>
-  <meta name="description" content="刘舒蕊作品集：创意策划、广告文案、视频脚本、新闻采写、新媒体运营、视觉与影像作品。">
+  <title>刘舒蕊作品集 | 内容创意 / 影像表达 / 策划与文字</title>
+  <meta name="description" content="刘舒蕊作品集：视频作品、摄影作品、设计作品、PPT提案、广告文案、新闻采写与创意脚本。">
   <style>
     :root {
       --paper: #ffffff;
-      --ink: #141414;
-      --muted: #686868;
-      --line: #e8e4dc;
-      --soft: #f7f5f1;
+      --ink: #151515;
+      --muted: #5d6268;
+      --line: #e5e0d8;
+      --soft: #f7f4ef;
       --soft-2: #fbfaf7;
-      --accent: #0f5132;
-      --accent-2: #b08d57;
+      --accent: #0f5b46;
+      --accent-2: #8a5a2b;
       --dark: #202020;
-      --shadow: 0 18px 45px rgba(30, 30, 30, 0.08);
+      --shadow: 0 18px 48px rgba(20, 20, 20, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--paper);
@@ -34,241 +28,331 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       line-height: 1.7;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img, video {
-      max-width: 100%;
-      display: block;
-    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(18px);
+      z-index: 30;
       border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
     }
-
     .nav {
       width: min(1180px, calc(100% - 40px));
+      min-height: 66px;
       margin: 0 auto;
-      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 26px;
     }
-
     .brand {
       display: flex;
       align-items: baseline;
       gap: 12px;
       white-space: nowrap;
     }
-
-    .brand strong {
-      font-size: 19px;
-      letter-spacing: 0;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
+    .brand strong { font-size: 19px; }
+    .brand span { color: var(--muted); font-size: 13px; }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       color: var(--muted);
       font-size: 14px;
     }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
+    .nav-links a:hover { color: var(--accent); }
     .resume-link {
       border: 1px solid var(--ink);
       border-radius: 999px;
       padding: 8px 15px;
       color: var(--ink);
-    }
-
-    main {
-      overflow: hidden;
-    }
-
-    .hero {
-      width: min(1180px, calc(100% - 40px));
-      min-height: calc(100vh - 68px);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-      align-items: center;
-      gap: 56px;
-      padding: 58px 0 72px;
-    }
-
-    .eyebrow {
-      margin: 0 0 18px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 820px;
-      font-size: clamp(34px, 5.2vw, 62px);
-      line-height: 1.12;
-      letter-spacing: 0;
       font-weight: 800;
-    }
-
-    .hero-copy {
-      margin: 26px 0 0;
-      max-width: 720px;
-      color: #3f3f3f;
-      font-size: clamp(17px, 2vw, 22px);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 34px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border-radius: 999px;
-      padding: 0 18px;
-      border: 1px solid var(--ink);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .button.primary {
-      color: #fff;
-      background: var(--ink);
-    }
-
-    .button.secondary {
-      background: #fff;
-    }
-
-    .hero-panel {
-      border-left: 1px solid var(--line);
-      padding-left: 44px;
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .metric {
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .metric strong {
-      display: block;
-      color: var(--accent);
-      font-size: clamp(26px, 4vw, 44px);
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .metric span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .fit-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 28px;
-    }
-
-    .fit-tags span {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 11px;
-      color: #363636;
-      background: var(--soft-2);
-      font-size: 13px;
-    }
-
-    section {
-      padding: 72px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .band {
-      background: var(--soft-2);
     }
 
     .container {
       width: min(1180px, calc(100% - 40px));
       margin: 0 auto;
     }
+    section {
+      padding: 74px 0;
+      border-top: 1px solid var(--line);
+    }
+    section.band { background: var(--soft-2); }
+
+    .hero {
+      min-height: calc(100vh - 66px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(310px, 0.58fr);
+      align-items: center;
+      gap: 54px;
+      padding: 70px 0 78px;
+      border-top: 0;
+    }
+    .eyebrow {
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(30px, 4.3vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      font-weight: 880;
+    }
+    .hero-copy {
+      margin: 24px 0 0;
+      max-width: 760px;
+      color: #3f4548;
+      font-size: clamp(16px, 1.8vw, 20px);
+    }
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 850;
+    }
+    .button.primary { background: var(--ink); color: #fff; }
+    .button.secondary { background: #fff; color: var(--ink); }
+
+    .hero-panel {
+      border-left: 1px solid var(--line);
+      padding-left: 38px;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .metric {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(26px, 3.5vw, 42px);
+      line-height: 1;
+    }
+    .metric span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     .section-head {
       display: grid;
-      grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.42fr);
+      grid-template-columns: minmax(0, 0.76fr) minmax(280px, 0.42fr);
       gap: 42px;
       align-items: end;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
-
     h2 {
       margin: 0;
       font-size: clamp(30px, 4vw, 52px);
       line-height: 1.08;
       letter-spacing: 0;
     }
-
     .section-head p {
       margin: 0;
       color: var(--muted);
       font-size: 15px;
     }
 
-    .feature-grid {
+    .directory {
+      background: var(--soft-2);
+      padding: 54px 0 64px;
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .directory-card {
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 18px;
+    }
+    .directory-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+    .directory-card span {
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .directory-card strong { font-size: 20px; }
+    .directory-card small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .video-groups {
+      display: grid;
+      gap: 28px;
+    }
+    .video-group {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .group-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .group-title h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .group-title span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .video-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
-
-    .featured-deck {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      gap: 28px;
-      align-items: stretch;
-      margin-bottom: 22px;
+    .media-card, .doc-card, .deck-card, .proof-card {
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #fff;
       overflow: hidden;
+    }
+    .media-card:hover, .doc-card:hover, .deck-card:hover, .proof-card:hover {
+      border-color: #d4c7b7;
       box-shadow: var(--shadow);
+      transform: translateY(-2px);
+      transition: all 0.22s ease;
+    }
+    .media-card figure, .proof-card figure {
+      margin: 0;
+      aspect-ratio: 16 / 9;
+      background: var(--soft);
+      overflow: hidden;
+    }
+    .media-card figure.portrait, .proof-card figure.portrait { aspect-ratio: 4 / 5; }
+    .media-card img, .media-card video, .proof-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-card video { background: #f0eee8; }
+    .media-body {
+      padding: 16px 17px 18px;
+    }
+    .media-body h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .media-body p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
     }
 
+    .image-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .image-lane {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .lane-head {
+      min-height: 104px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lane-head h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .lane-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 14px;
+      background: var(--soft);
+      scrollbar-color: #c9b99f transparent;
+    }
+    .slide {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .slide figure {
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      background: #fff;
+    }
+    .slide figure.wide { aspect-ratio: 16 / 11; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide-caption {
+      padding: 11px 12px 12px;
+      color: #3c3c3c;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .deck-list {
+      display: grid;
+      gap: 22px;
+    }
+    .deck-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.55fr);
+    }
     .deck-preview {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -276,7 +360,6 @@
       padding: 12px;
       background: var(--soft);
     }
-
     .deck-preview figure {
       margin: 0;
       border: 1px solid rgba(0, 0, 0, 0.08);
@@ -284,373 +367,164 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
     }
-
-    .deck-preview figure:first-child {
-      grid-row: span 2;
-    }
-
+    .deck-preview figure:first-child { grid-row: span 2; }
     .deck-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-
     .deck-info {
-      padding: 30px 30px 28px 0;
       display: flex;
       flex-direction: column;
+      padding: 28px 28px 26px;
     }
-
+    .kicker {
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     .deck-info h3 {
       margin: 12px 0 12px;
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: 0;
+      font-size: 25px;
+      line-height: 1.22;
     }
-
     .deck-info p {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
     }
-
     .deck-points {
-      margin: 22px 0 0;
+      margin: 18px 0 0;
       padding: 0;
       list-style: none;
       color: #333;
       font-size: 14px;
     }
-
     .deck-points li {
-      padding: 9px 0;
+      padding: 8px 0;
       border-top: 1px solid var(--line);
     }
-
-    .work-card {
-      min-height: 100%;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      overflow: hidden;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
-    }
-
-    .work-card.priority {
-      display: flex;
-      flex-direction: column;
-      min-height: 292px;
-      padding: 24px;
-    }
-
-    .work-card:hover {
-      border-color: #d5c9b8;
-      box-shadow: var(--shadow);
-      transform: translateY(-2px);
-      transition: all 0.22s ease;
-    }
-
-    .kicker {
-      color: var(--accent-2);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .work-card h3 {
-      margin: 12px 0 10px;
-      font-size: 22px;
-      line-height: 1.25;
-      letter-spacing: 0;
-    }
-
-    .work-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
     .card-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       margin-top: auto;
-      padding-top: 24px;
+      padding-top: 22px;
       color: var(--accent);
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 850;
     }
 
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .story-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .story-item {
-      display: grid;
-      grid-template-columns: 120px minmax(0, 1fr) auto;
-      gap: 18px;
-      align-items: center;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .story-item:first-child {
-      border-top: 1px solid var(--line);
-    }
-
-    .story-item .type {
-      color: var(--accent-2);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .story-item h3 {
-      margin: 0 0 5px;
-      font-size: 19px;
-      letter-spacing: 0;
-    }
-
-    .story-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .open {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .media-grid {
+    .writing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .media-card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .media-card figure {
-      margin: 0;
-      aspect-ratio: 16 / 10;
-      background: var(--soft);
-      overflow: hidden;
-    }
-
-    .media-card figure.portrait {
-      aspect-ratio: 4 / 5;
-    }
-
-    .media-card img,
-    .media-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .media-body {
-      padding: 15px 16px 17px;
-    }
-
-    .media-body h3 {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.35;
-      letter-spacing: 0;
-    }
-
-    .media-body p {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
-
-    .proof-card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      overflow: hidden;
+    .doc-card {
+      display: flex;
+      min-height: 360px;
+      flex-direction: column;
+      padding: 22px;
     }
-
-    .proof-card figure {
-      margin: 0;
-      aspect-ratio: 4 / 5;
-      background: var(--soft);
-      overflow: hidden;
+    .doc-card .type {
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-
-    .proof-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .doc-card h3 {
+      margin: 12px 0 10px;
+      font-size: 21px;
+      line-height: 1.3;
     }
-
-    .proof-card .media-body {
-      min-height: 92px;
-    }
-
-    .capability {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .capability article {
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    .capability h3 {
-      margin: 0 0 12px;
-      font-size: 20px;
-      letter-spacing: 0;
-    }
-
-    .capability p {
-      margin: 0;
+    .doc-card .skill {
+      margin: 0 0 16px;
       color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+      color: #30363a;
       font-size: 14px;
+    }
+    .open {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
     }
 
     .contact {
+      border-top: 0;
       background: var(--dark);
       color: #fff;
-      border-top: 0;
     }
-
     .contact .container {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 30px;
       align-items: end;
     }
-
-    .contact h2 {
-      color: #fff;
-    }
-
+    .contact h2 { color: #fff; }
     .contact p {
       margin: 18px 0 0;
-      color: #d0d0d0;
       max-width: 760px;
+      color: #d5d5d5;
     }
-
     .contact-links {
       display: grid;
       gap: 10px;
       color: #fff;
-      font-weight: 700;
+      font-weight: 760;
       white-space: nowrap;
     }
-
     footer {
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 13px;
+      padding: 22px 0;
       border-top: 1px solid #333;
       background: var(--dark);
+      color: #b9b9b9;
+      font-size: 13px;
     }
 
-    @media (max-width: 900px) {
-      .nav {
-        min-height: auto;
-        padding: 14px 0;
-        align-items: flex-start;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero,
-      .section-head,
-      .split,
-      .contact .container {
+    @media (max-width: 980px) {
+      .nav { padding: 14px 0; align-items: flex-start; }
+      .nav-links { display: none; }
+      .hero, .section-head, .deck-card, .contact .container {
         grid-template-columns: 1fr;
       }
-
       .hero {
         min-height: auto;
-        padding-top: 52px;
-        gap: 36px;
+        padding-top: 54px;
+        gap: 34px;
       }
-
       .hero-panel {
         border-left: 0;
         padding-left: 0;
       }
-
-      .feature-grid,
-      .featured-deck,
-      .media-grid,
-      .proof-grid,
-      .capability {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .featured-deck {
-        grid-template-columns: 1fr;
-      }
-
-      .deck-info {
-        padding: 10px 22px 24px;
-      }
+      .directory-grid, .image-columns, .writing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 620px) {
-      .brand {
-        display: block;
-      }
-
-      .brand span {
-        display: block;
-        margin-top: 2px;
-      }
-
-      .metric-grid,
-      .feature-grid,
-      .deck-preview,
-      .media-grid,
-      .proof-grid,
-      .capability {
+      .container, .nav { width: min(100% - 28px, 1180px); }
+      .brand { display: block; white-space: normal; }
+      .brand span { display: block; margin-top: 2px; }
+      .metric-grid, .directory-grid, .image-columns, .writing-grid, .deck-preview {
         grid-template-columns: 1fr;
       }
-
-      .deck-preview figure:first-child {
-        grid-row: auto;
-      }
-
-      .story-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      section {
-        padding: 54px 0;
-      }
+      .video-row { grid-template-columns: 1fr; }
+      .deck-preview figure:first-child { grid-row: auto; }
+      .group-title { display: block; }
+      .group-title span { display: block; margin-top: 4px; }
+      section { padding: 54px 0; }
+      .slide { flex-basis: 78%; }
     }
   </style>
 </head>
@@ -658,126 +532,55 @@
   <header class="site-header">
     <nav class="nav">
       <a class="brand" href="#top">
-        <strong>刘舒蕊</strong>
-        <span>创意策划 / 广告文案 / 内容运营</span>
+        <strong>刘舒蕊作品集</strong>
+        <span>内容创意 / 影像表达 / 策划与文字</span>
       </a>
       <div class="nav-links">
-        <a href="#creative">重点作品</a>
-        <a href="#writing">文字创意</a>
-        <a href="#video">视频作品</a>
-        <a href="#results">成果</a>
-        <a href="assets/docs/华南师范大学 刘舒蕊 简历.pdf" class="resume-link">查看简历</a>
+        <a href="#video">视频</a>
+        <a href="#visual">运营与成果</a>
+        <a href="#deck">PPT提案</a>
+        <a href="#writing">文字作品</a>
+        <a href="#contact">联系</a>
+        <a href="assets/docs/华南师范大学 刘舒蕊 简历.pdf" class="resume-link">简历PDF</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Creative Portfolio 2026</p>
-        <h1>用文字、创意和数据，把内容做成可传播的作品。</h1>
-        <p class="hero-copy">华南师范大学传播学本科。具备广告实务、短视频制作、品牌策划与新闻采写经验，曾在新浪微博、羊城晚报与新媒体账号运营中完成从创意提案到内容落地的全流程工作。</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#creative">看重点创意作品</a>
-          <a class="button secondary" href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">下载简历</a>
+    <div class="container">
+      <section class="hero" aria-label="作品集首页">
+        <div>
+          <p class="eyebrow">Portfolio 2026</p>
+          <h1>把选题、影像、文案和数据，组织成可传播的内容作品。</h1>
+          <p class="hero-copy">华南师范大学传播学本科。具备选题策划、短视频制作、视觉审美、平台运营、案例拆解与文字采写能力，能够把信息、情绪和传播目标转化为完整内容作品。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#video">查看视频作品</a>
+            <a class="button secondary" href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">打开简历PDF</a>
+          </div>
         </div>
-      </div>
-      <aside class="hero-panel" aria-label="核心成果">
-        <div class="metric-grid">
-          <div class="metric"><strong>5000万+</strong><span>羊城晚报新闻短视频单条微博阅读</span></div>
-          <div class="metric"><strong>912万+</strong><span>个人短视频账号半年累计播放</span></div>
-          <div class="metric"><strong>19篇</strong><span>华师新闻社 10万+ 爆款推文</span></div>
-          <div class="metric"><strong>10+</strong><span>品牌/新闻/人物采访与策划项目</span></div>
-        </div>
-        <div class="fit-tags">
-          <span>广告实习经历</span>
-          <span>内容创意转化</span>
-          <span>短视频脚本</span>
-          <span>热点策划</span>
-          <span>提案与复盘</span>
-          <span>可视化表达</span>
-        </div>
-      </aside>
-    </section>
+        <aside class="hero-panel" aria-label="核心成果">
+          <div class="metric-grid">
+            <div class="metric"><strong>5000万+</strong><span>新闻短视频单条微博阅读</span></div>
+            <div class="metric"><strong>912万+</strong><span>个人短视频账号半年累计播放</span></div>
+            <div class="metric"><strong>60万+</strong><span>个人账号累计获赞</span></div>
+            <div class="metric"><strong>19篇</strong><span>参与产出推文与内容稿件</span></div>
+          </div>
+        </aside>
+      </section>
+    </div>
 
-    <section id="creative" class="band">
+    <section class="directory">
       <div class="container">
         <div class="section-head">
-          <h2>创意策划、广告与脚本作品</h2>
-          <p>具备从主题洞察到创意概念、脚本结构和传播卖点的完整策划能力，能够把抽象选题转化为可提案、可拍摄、可落地的内容方案。</p>
+          <h2>能力概览</h2>
+          <p>围绕内容岗位常见工作场景，呈现从创意发想到执行落地、从视觉表达到账户运营、从资料分析到成稿输出的综合能力。</p>
         </div>
-        <a class="featured-deck" href="assets/docs/宣传作品：广东醒狮视频策划.pptx">
-          <div class="deck-preview">
-            <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-01.png" alt="广东醒狮视频策划 PPT 预览 1"></figure>
-            <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-02.png" alt="广东醒狮视频策划 PPT 预览 2"></figure>
-            <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-03.png" alt="广东醒狮视频策划 PPT 预览 3"></figure>
-          </div>
-          <div class="deck-info">
-            <span class="kicker">主推策划案</span>
-            <h3>宣传作品：广东醒狮视频策划</h3>
-            <p>围绕广东醒狮这一传统文化符号，完成从主题定位、内容结构到视觉呈现的整套视频策划方案。</p>
-            <ul class="deck-points">
-              <li>传统文化题材的内容包装与传播转译</li>
-              <li>视频选题、脚本逻辑和镜头表达规划</li>
-              <li>PPT 提案呈现与视觉化叙事能力</li>
-            </ul>
-            <span class="card-foot">PPTX 策划案 <span>打开完整文件</span></span>
-          </div>
-        </a>
-        <div class="feature-grid">
-          <a class="work-card priority" href="assets/docs/创意作品《全员恶人》.pdf">
-            <span class="kicker">Creative Script</span>
-            <h3>创意作品《全员恶人》</h3>
-            <p>以强设定、冲突感和角色关系推进叙事，展示短视频/剧情向内容的创意构思与脚本执行能力。</p>
-            <span class="card-foot">PDF 作品 <span>打开</span></span>
-          </a>
-          <a class="work-card priority" href="assets/docs/创意作品《执念刻度》.docx">
-            <span class="kicker">Story Concept</span>
-            <h3>创意作品《执念刻度》</h3>
-            <p>偏故事化的创意文本，突出选题概念、人物情绪与可拍摄脚本的结构设计。</p>
-            <span class="card-foot">DOCX 文稿 <span>打开</span></span>
-          </a>
-          <a class="work-card priority" href="assets/docs/广告作品《要省钱，用银联》.docx">
-            <span class="kicker">Advertising Copy</span>
-            <h3>广告作品《要省钱，用银联》</h3>
-            <p>围绕明确利益点进行广告表达，强调信息压缩、记忆点与转化导向。</p>
-            <span class="card-foot">DOCX 文稿 <span>打开</span></span>
-          </a>
-          <a class="work-card priority" href="assets/docs/广告作品：《且初》.docx">
-            <span class="kicker">Brand Video</span>
-            <h3>广告作品：《且初》</h3>
-            <p>以品牌调性和用户场景组织脚本内容，匹配短视频广告的节奏与镜头表达。</p>
-            <span class="card-foot">DOCX 文稿 <span>打开</span></span>
-          </a>
-          <a class="work-card priority" href="assets/docs/拉芳×星邱CP短代案例.pptx">
-            <span class="kicker">Campaign Review</span>
-            <h3>拉芳 x 星邱 CP 短代案例</h3>
-            <p>营销案例拆解与传播路径复盘，体现热点判断、内容包装和品牌沟通意识。</p>
-            <span class="card-foot">PPTX 方案 <span>打开</span></span>
-          </a>
-          <a class="work-card priority" href="assets/docs/0609【IAI】vivo X300系列舆论战打造「巨出片」影像心智.pdf">
-            <span class="kicker">Marketing Analysis</span>
-            <h3>vivo X300 系列舆论战案例</h3>
-            <p>IAI 获奖战役复盘，提炼热点分类、资源组合与可复用的营销 SOP。</p>
-            <span class="card-foot">PDF 分析 <span>打开</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="writing">
-      <div class="container">
-        <div class="section-head">
-          <h2>文字作品：策划、采访与成稿</h2>
-          <p>具备采访提问、信息提炼、叙事组织和长短文案写作能力，能够根据不同发布场景完成策划案、宣传脚本、人物报道和观点文章。</p>
-        </div>
-        <div class="story-list">
-          <a class="story-item" href="assets/docs/宣传作品：广东醒狮视频策划.pptx"><span class="type">视频策划</span><div><h3>宣传作品：广东醒狮视频策划</h3><p>传统文化主题的视频策划方案。</p></div><span class="open">PPTX</span></a>
-          <a class="story-item" href="assets/docs/宣传作品《南园古村》.docx"><span class="type">宣传文案</span><div><h3>宣传作品《南园古村》</h3><p>地方文化与文旅传播方向的宣传脚本。</p></div><span class="open">DOCX</span></a>
-          <a class="story-item" href="assets/docs/宣传作品《跟随“御猫”一起认识故宫》.docx"><span class="type">AI 宣传</span><div><h3>宣传作品《跟随“御猫”一起认识故宫》</h3><p>故宫文化主题内容策划与脚本。</p></div><span class="open">DOCX</span></a>
-          <a class="story-item" href="assets/docs/采访提纲：温秋雯春晚作品专访.docx"><span class="type">采访提纲</span><div><h3>采访提纲：温秋雯春晚作品专访</h3><p>围绕春晚纸雕作品展开的人物采访问题设计。</p></div><span class="open">DOCX</span></a>
-          <a class="story-item" href="assets/docs/成稿：温秋雯春晚作品专访.docx"><span class="type">新闻成稿</span><div><h3>成稿：温秋雯春晚作品专访</h3><p>人物报道成稿，体现采访整理与叙事表达。</p></div><span class="open">DOCX</span></a>
-          <a class="story-item" href="assets/docs/报纸刊登杂文：死亡学分.docx"><span class="type">刊登杂文</span><div><h3>报纸刊登杂文：死亡学分</h3><p>观点表达与长文写作作品。</p></div><span class="open">DOCX</span></a>
+        <div class="directory-grid">
+          <a class="directory-card" href="#video"><span>01</span><strong>视频作品</strong><small>创意 / 广告 / 宣传科普 / 新闻</small></a>
+          <a class="directory-card" href="#visual"><span>02</span><strong>运营与成果</strong><small>自媒体 / 摄影设计 / 获奖</small></a>
+          <a class="directory-card" href="#deck"><span>03</span><strong>PPT提案</strong><small>策划方案 / 案例复盘</small></a>
+          <a class="directory-card" href="#writing"><span>04</span><strong>文字作品</strong><small>脚本 / 采访 / 成稿</small></a>
+          <a class="directory-card" href="#contact"><span>05</span><strong>联系信息</strong><small>电话 / 邮箱 / 简历</small></a>
         </div>
       </div>
     </section>
@@ -788,51 +591,40 @@
           <h2>视频作品</h2>
           <p>具备短视频选题、素材剪辑、节奏控制和镜头表达能力，能够完成创意短片、品牌广告、新闻现场报道与文化科普类视频产出。</p>
         </div>
-        <div class="media-grid">
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/创意作品：声音诈骗案.mp4"></video></figure><div class="media-body"><h3>创意作品：声音诈骗案</h3><p>创意短片 / 剧情表达</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/创意作品：未完成事件.mp4"></video></figure><div class="media-body"><h3>创意作品：未完成事件</h3><p>创意短片 / 悬念叙事</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：要省钱，用银联.mp4"></video></figure><div class="media-body"><h3>广告作品：要省钱，用银联</h3><p>广告短片 / 利益点表达</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：且初.mp4"></video></figure><div class="media-body"><h3>广告作品：且初</h3><p>品牌广告 / 影像表达</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：且初短视频.mp4"></video></figure><div class="media-body"><h3>广告作品：且初短视频</h3><p>短视频广告 / 种草表达</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/宣传作品：南园古村宣传视频.mp4"></video></figure><div class="media-body"><h3>宣传作品：南园古村宣传视频</h3><p>文旅宣传 / 实地拍摄</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/AI宣传作品：跟随“御猫”一起了解故宫.mp4"></video></figure><div class="media-body"><h3>AI 宣传作品：跟随“御猫”一起了解故宫</h3><p>AI 宣传 / 文化传播</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/动画科普作品：女书-女性力量的岁月史书.mp4"></video></figure><div class="media-body"><h3>动画科普作品：女书</h3><p>动画科普 / 女性文化</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/新闻作品：全民健康活动现场报道.mp4"></video></figure><div class="media-body"><h3>新闻作品：全民健康活动现场报道</h3><p>现场报道 / 新闻视频</p></div></article>
-          <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/新闻作品：钟南山院士毕业典礼合唱.mp4"></video></figure><div class="media-body"><h3>新闻作品：钟南山院士毕业典礼合唱</h3><p>新闻现场 / 热点传播</p></div></article>
-        </div>
-      </div>
-    </section>
+        <div class="video-groups">
+          <div class="video-group">
+            <div class="group-title"><h3>创意短片</h3><span>剧情设定 / 悬念叙事 / 情绪节奏</span></div>
+            <div class="video-row">
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/创意作品：声音诈骗案.mp4"></video></figure><div class="media-body"><h3>创意作品：声音诈骗案</h3><p>以声音线索推进悬念，强调短片的叙事钩子与反转。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/创意作品：未完成事件.mp4"></video></figure><div class="media-body"><h3>创意作品：未完成事件</h3><p>围绕未完成事件制造情绪张力，呈现故事化影像表达。</p></div></article>
+            </div>
+          </div>
 
-    <section id="operations">
-      <div class="container">
-        <div class="section-head">
-          <h2>运营自媒体账号</h2>
-          <p>个人短视频账号半年累计播放 912 万+、获赞 60 万，孵化 4 条百万播放作品，最高单条播放 271 万、点赞 34.4 万。</p>
-        </div>
-        <div class="media-grid">
-          <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/自媒体账号-笨笨狗.png" alt="自媒体账号-笨笨狗"></figure><div class="media-body"><h3>自媒体账号-笨笨狗</h3><p>账号主页与内容呈现</p></div></article>
-          <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (2).png" alt="自媒体账号截图 2"></figure><div class="media-body"><h3>自媒体账号-笨笨狗 2</h3><p>爆款内容与互动数据</p></div></article>
-          <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (3).png" alt="自媒体账号截图 3"></figure><div class="media-body"><h3>自媒体账号-笨笨狗 3</h3><p>账号内容表现</p></div></article>
-          <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (4).png" alt="自媒体账号截图 4"></figure><div class="media-body"><h3>自媒体账号-笨笨狗 4</h3><p>数据截图与运营记录</p></div></article>
-        </div>
-      </div>
-    </section>
+          <div class="video-group">
+            <div class="group-title"><h3>广告与品牌短片</h3><span>卖点提炼 / 视觉调性 / 转化表达</span></div>
+            <div class="video-row">
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：要省钱，用银联.mp4"></video></figure><div class="media-body"><h3>广告作品：要省钱，用银联</h3><p>围绕“省钱”利益点组织情节，突出记忆点和品牌露出。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：且初.mp4"></video></figure><div class="media-body"><h3>广告作品：且初</h3><p>以女性发丝质感与时代场景建立品牌调性。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/广告作品：且初短视频.mp4"></video></figure><div class="media-body"><h3>广告作品：且初短视频</h3><p>适配短视频平台的节奏表达与种草呈现。</p></div></article>
+            </div>
+          </div>
 
-    <section id="results" class="band">
-      <div class="container">
-        <div class="section-head">
-          <h2>成果与产出展示</h2>
-          <p>具备以结果复盘内容价值的意识，曾产出热搜级新闻短视频、参与千万级校媒账号运营，并获得摄影与校园媒体相关荣誉。</p>
-        </div>
-        <div class="proof-grid">
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/视频登上热搜第二位.jpg" alt="视频登上热搜第二位"></figure><div class="media-body"><h3>视频登上热搜第二位</h3><p>新闻短视频传播成果</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/视频登上热搜第二位 (2).jpg" alt="视频登上热搜第二位截图 2"></figure><div class="media-body"><h3>热搜传播截图</h3><p>微博阅读超过 5000 万</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/自媒体账号数据.png" alt="自媒体账号数据"></figure><div class="media-body"><h3>自媒体账号数据</h3><p>累计播放与点赞表现</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/自媒体账号数据 (2).png" alt="自媒体账号数据 2"></figure><div class="media-body"><h3>账号数据补充</h3><p>作品互动与增长记录</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/2023-2024年度中国大学影响力官微.jpg" alt="中国大学影响力官微"></figure><div class="media-body"><h3>中国大学影响力官微</h3><p>华师新闻社运营成果</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/中国青年报·中青校媒2023-2024年度优秀校园新闻专题作品.jpg" alt="优秀校园新闻专题作品"></figure><div class="media-body"><h3>优秀校园新闻专题作品</h3><p>中青校媒荣誉</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/全国卓越影响力高校可视化融媒团队.jpg" alt="全国卓越影响力高校可视化融媒团队"></figure><div class="media-body"><h3>卓越影响力融媒团队</h3><p>团队传播能力证明</p></div></article>
-          <article class="proof-card"><figure><img loading="lazy" src="assets/images/广东省大学生摄影大赛金奖.jpg" alt="广东省大学生摄影大赛金奖"></figure><div class="media-body"><h3>广东省大学生摄影大赛金奖</h3><p>影像审美与拍摄能力</p></div></article>
+          <div class="video-group">
+            <div class="group-title"><h3>宣传与科普</h3><span>文化转译 / 信息结构 / 视觉化表达</span></div>
+            <div class="video-row">
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/宣传作品：南园古村宣传视频.mp4"></video></figure><div class="media-body"><h3>宣传作品：南园古村宣传视频</h3><p>围绕古村更新与文旅融合组织纪录叙事。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/动画科普作品：女书-女性力量的岁月史书.mp4"></video></figure><div class="media-body"><h3>动画科普作品：女书</h3><p>以动画科普方式呈现女性文化主题。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/AI宣传作品：跟随“御猫”一起了解故宫.mp4"></video></figure><div class="media-body"><h3>AI宣传作品：跟随“御猫”一起了解故宫</h3><p>将故宫建筑知识转化为拟人化视角叙事。</p></div></article>
+            </div>
+          </div>
+
+          <div class="video-group">
+            <div class="group-title"><h3>新闻现场</h3><span>现场信息捕捉 / 热点传播 / 即时响应</span></div>
+            <div class="video-row">
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/新闻作品：全民健康活动现场报道.mp4"></video></figure><div class="media-body"><h3>新闻作品：全民健康活动现场报道</h3><p>现场报道类视频，强调信息密度与现场节奏。</p></div></article>
+              <article class="media-card"><figure><video controls preload="metadata" src="assets/videos/新闻作品：钟南山院士毕业典礼合唱.mp4"></video></figure><div class="media-body"><h3>新闻作品：钟南山院士毕业典礼合唱</h3><p>微博单条阅读5000万+，登上热搜第二位。</p></div></article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -840,44 +632,194 @@
     <section id="visual">
       <div class="container">
         <div class="section-head">
-          <h2>制图与摄影作品</h2>
-          <p>具备视觉审美、版式组织和影像采集能力，能够独立完成平台封面、活动海报、创意摄影和文旅场景影像素材。</p>
+          <h2>运营、视觉与成果</h2>
+          <p>覆盖账号内容运营、摄影与平面视觉、传播成果和奖项荣誉，体现内容包装、审美判断、数据复盘与持续产出的能力。</p>
         </div>
-        <div class="split">
-          <div class="media-grid">
-            <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/图文型海报.jpg" alt="图文型海报"></figure><div class="media-body"><h3>图文型海报</h3><p>信息组织与版式设计</p></div></article>
-            <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/设计型海报.png" alt="设计型海报"></figure><div class="media-body"><h3>设计型海报</h3><p>视觉风格与主题表达</p></div></article>
-            <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/小红书封面图.png" alt="小红书封面图"></figure><div class="media-body"><h3>小红书封面图</h3><p>平台化封面设计</p></div></article>
-          </div>
-          <div class="media-grid">
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/南园古村.jpg" alt="南园古村"></figure><div class="media-body"><h3>南园古村</h3><p>文旅摄影</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/广东封开.jpg" alt="广东封开"></figure><div class="media-body"><h3>广东封开</h3><p>地方影像</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/木棉花1.jpg" alt="木棉花 1"></figure><div class="media-body"><h3>木棉花 1</h3><p>自然与校园影像</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/木棉花2.jpg" alt="木棉花 2"></figure><div class="media-body"><h3>木棉花 2</h3><p>自然与校园影像</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/夜景.jpg" alt="夜景"></figure><div class="media-body"><h3>夜景</h3><p>城市夜景摄影</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/街景.JPG" alt="街景"></figure><div class="media-body"><h3>街景</h3><p>城市观察</p></div></article>
-            <article class="media-card"><figure><img loading="lazy" src="assets/images/街景2.jpg" alt="街景 2"></figure><div class="media-body"><h3>街景 2</h3><p>城市观察</p></div></article>
-            <article class="media-card"><figure class="portrait"><img loading="lazy" src="assets/images/创意摄影-获广东省摄影大赛金奖.jpg" alt="创意摄影"></figure><div class="media-body"><h3>创意摄影</h3><p>广东省摄影大赛金奖作品</p></div></article>
-          </div>
+        <div class="image-columns">
+          <article class="image-lane">
+            <div class="lane-head">
+              <h3>自媒体运营</h3>
+              <p>账号主页、内容截图与播放数据，呈现平台运营和内容增长结果。</p>
+            </div>
+            <div class="carousel" aria-label="自媒体运营图片">
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号-笨笨狗.png" alt="自媒体账号主页"></figure><div class="slide-caption">账号主页与内容定位</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (2).png" alt="自媒体账号内容截图"></figure><div class="slide-caption">爆款内容与互动表现</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (3).png" alt="自媒体账号数据截图"></figure><div class="slide-caption">播放与获赞数据</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号-笨笨狗 (4).png" alt="自媒体账号补充截图"></figure><div class="slide-caption">内容反馈与账号记录</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号数据.png" alt="自媒体账号数据"></figure><div class="slide-caption">半年累计播放912万+</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/自媒体账号数据 (2).png" alt="自媒体账号数据补充"></figure><div class="slide-caption">最高单条点赞34.4万+</div></div>
+            </div>
+          </article>
+
+          <article class="image-lane">
+            <div class="lane-head">
+              <h3>摄影与设计</h3>
+              <p>摄影、海报、封面类作品，体现审美判断、画面组织与平台化视觉表达。</p>
+            </div>
+            <div class="carousel" aria-label="摄影与设计图片">
+              <div class="slide"><figure><img loading="lazy" src="assets/images/南园古村.jpg" alt="南园古村摄影"></figure><div class="slide-caption">文旅主题摄影</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/创意摄影-获广东省摄影大赛金奖.jpg" alt="创意摄影作品"></figure><div class="slide-caption">创意摄影作品</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/广东封开.jpg" alt="广东封开摄影"></figure><div class="slide-caption">地方影像记录</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/夜景.jpg" alt="夜景摄影"></figure><div class="slide-caption">城市夜景摄影</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/街景.JPG" alt="街景摄影"></figure><div class="slide-caption">街景观察</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/木棉花1.jpg" alt="木棉花摄影"></figure><div class="slide-caption">校园自然影像</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/图文型海报.jpg" alt="图文型海报"></figure><div class="slide-caption">图文型海报</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/设计型海报.png" alt="设计型海报"></figure><div class="slide-caption">设计型海报</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/小红书封面图.png" alt="小红书封面图"></figure><div class="slide-caption">小红书封面图</div></div>
+            </div>
+          </article>
+
+          <article class="image-lane">
+            <div class="lane-head">
+              <h3>获奖与成果</h3>
+              <p>奖项、团队荣誉与传播效果截图，作为作品影响力和协作经历的佐证。</p>
+            </div>
+            <div class="carousel" aria-label="获奖与成果图片">
+              <div class="slide"><figure><img loading="lazy" src="assets/images/广东省大学生摄影大赛金奖.jpg" alt="广东省大学生摄影大赛金奖"></figure><div class="slide-caption">广东省大学生摄影大赛金奖</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/视频登上热搜第二位.jpg" alt="视频登上热搜第二位"></figure><div class="slide-caption">新闻短视频登上微博热搜第二位</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/视频登上热搜第二位 (2).jpg" alt="视频热搜数据截图"></figure><div class="slide-caption">单条微博阅读5000万+</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/全国卓越影响力高校可视化融媒团队.jpg" alt="全国卓越影响力高校可视化融媒团队"></figure><div class="slide-caption">全国卓越影响力高校可视化融媒团队</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/中国青年报·中青校媒2023-2024年度优秀校园新闻专题作品.jpg" alt="优秀校园新闻专题作品"></figure><div class="slide-caption">优秀校园新闻专题作品</div></div>
+              <div class="slide"><figure><img loading="lazy" src="assets/images/2023-2024年度中国大学影响力官微.jpg" alt="中国大学影响力官微"></figure><div class="slide-caption">中国大学影响力官微荣誉</div></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="fit" class="band">
+    <section id="deck" class="band">
       <div class="container">
         <div class="section-head">
-          <h2>内容能力概览</h2>
-          <p>通过广告策划、新媒体实习、校媒运营和个人账号实践，形成了从选题判断、创意表达到传播复盘的复合型内容能力。</p>
+          <h2>PPT提案与案例</h2>
+          <p>具备策划案结构搭建、案例拆解、传播逻辑梳理和视觉化提案能力，能够把主题洞察、执行路径和复盘结论组织成可沟通的方案。</p>
         </div>
-        <div class="capability">
-          <article><h3>创意产出</h3><p>能从热点、角色关系和平台语境中提炼内容概念，完成视频脚本、广告文案、营销提案与案例复盘。</p></article>
-          <article><h3>广告与品牌理解</h3><p>新浪微博中台策划运营经历覆盖品牌 IP 结合、热搜话题定制、分阶段运营日历和舆情监测 SOP。</p></article>
-          <article><h3>传播结果导向</h3><p>短视频热搜、个人账号爆款和校媒千万级阅读数据，证明选题判断、剪辑包装和运营复盘能力。</p></article>
+        <div class="deck-list">
+          <article class="deck-card">
+            <div class="deck-preview">
+              <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-01.png" alt="广东醒狮PPT预览1"></figure>
+              <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-02.png" alt="广东醒狮PPT预览2"></figure>
+              <figure><img loading="lazy" src="assets/ppt-previews/guangdong-lion/slide-03.png" alt="广东醒狮PPT预览3"></figure>
+            </div>
+            <div class="deck-info">
+              <span class="kicker">Video Planning</span>
+              <h3>宣传作品：广东醒狮视频策划</h3>
+              <p>围绕传统文化符号完成主题定位、内容结构、镜头表达和传播呈现规划。</p>
+              <ul class="deck-points">
+                <li>传统文化题材的内容包装与传播转译</li>
+                <li>视频选题、脚本逻辑和镜头表达规划</li>
+                <li>PPT提案呈现与视觉化叙事能力</li>
+              </ul>
+              <a class="card-foot" href="assets/docs/宣传作品：广东醒狮视频策划.pptx">下载PPTX <span>打开完整文件</span></a>
+            </div>
+          </article>
+
+          <article class="deck-card">
+            <div class="deck-preview">
+              <figure><img loading="lazy" src="assets/ppt-previews/lafang/slide-01.png" alt="拉芳案例PPT预览1"></figure>
+              <figure><img loading="lazy" src="assets/ppt-previews/lafang/slide-02.png" alt="拉芳案例PPT预览2"></figure>
+              <figure><img loading="lazy" src="assets/ppt-previews/lafang/slide-03.png" alt="拉芳案例PPT预览3"></figure>
+            </div>
+            <div class="deck-info">
+              <span class="kicker">Campaign Review</span>
+              <h3>拉芳 × 星邱CP短代案例</h3>
+              <p>从热点借势、CP叙事和短代传播路径出发，拆解品牌内容如何借助平台语境扩散。</p>
+              <ul class="deck-points">
+                <li>品牌传播案例拆解与逻辑归纳</li>
+                <li>热点内容包装与用户情绪识别</li>
+                <li>从案例复盘反推后续策划方法</li>
+              </ul>
+              <a class="card-foot" href="assets/docs/拉芳×星邱CP短代案例.pptx">下载PPTX <span>打开完整文件</span></a>
+            </div>
+          </article>
+
+          <a class="doc-card" href="assets/docs/0609【IAI】vivo X300系列舆论战打造「巨出片」影像心智.pdf"><span class="type">Case Analysis</span><h3>vivo X300系列舆论战案例</h3><p class="skill">IAI获奖战役复盘，提炼热点分类、资源组合与可复用营销SOP。</p><p class="excerpt">以影像心智为核心，将社交议题、产品卖点与平台扩散路径整合为传播战役复盘。</p><span class="open">打开PDF</span></a>
         </div>
       </div>
     </section>
 
-    <section class="contact">
+    <section id="writing">
+      <div class="container">
+        <div class="section-head">
+          <h2>文字作品</h2>
+          <p>具备采访提问、信息提炼、叙事组织和长短文案写作能力，能够根据不同发布场景完成策划案、宣传脚本、人物报道和广告文案。</p>
+        </div>
+        <div class="writing-grid">
+          <a class="doc-card" href="assets/docs/成稿：温秋雯春晚作品专访.docx">
+            <span class="type">人物报道</span>
+            <h3>成稿：温秋雯春晚作品专访</h3>
+            <p class="skill">采访整理 / 人物叙事 / 文化报道</p>
+            <p class="excerpt">温秋雯以纸为媒，在传统非遗与现代艺术的交界处开辟出独特的创作路径。从15平方米的出租屋工作室到央视春晚舞台，她的作品始终保持着轻盈中蕴含力量的东方美学特质。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/宣传作品《南园古村》.docx">
+            <span class="type">宣传脚本</span>
+            <h3>宣传作品《南园古村》</h3>
+            <p class="skill">文旅叙事 / 纪录脚本 / 镜头规划</p>
+            <p class="excerpt">主题聚焦南园古村从明代建村至今的起源与发展，重点呈现近三年文旅融合蝶变。结构从村干部采访开篇，进入历史溯源、古村改造和游客活动。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/宣传作品《跟随“御猫”一起认识故宫》.docx">
+            <span class="type">AI宣传脚本</span>
+            <h3>跟随“御猫”一起认识故宫</h3>
+            <p class="skill">知识科普 / 拟人叙事 / 视觉想象</p>
+            <p class="excerpt">以御猫视角讲解故宫中轴线、榫卯斗拱、脊兽等级和三台排水，把建筑知识转译为可视化、可拍摄的短视频场景。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/广告作品《要省钱，用银联》.docx">
+            <span class="type">广告脚本</span>
+            <h3>广告作品《要省钱，用银联》</h3>
+            <p class="skill">卖点提炼 / 短视频广告 / 节奏设计</p>
+            <p class="excerpt">核心创意是小美在境外消费时反复错过银联优惠，时光重来后夺回每一分钱。脚本用倒流、夸张表演和重复口号强化“出境省钱先用银联”。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/广告作品：《且初》.docx">
+            <span class="type">品牌广告</span>
+            <h3>广告作品《且初》</h3>
+            <p class="skill">品牌调性 / 影像文案 / 产品植入</p>
+            <p class="excerpt">从单缕发丝切入，以不同时代女性发型和场景完成情绪铺陈，再过渡到护发精油的质地、吸收和发丝状态，建立品牌气质。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/报纸刊登杂文：死亡学分.docx">
+            <span class="type">刊登杂文</span>
+            <h3>报纸刊登杂文：死亡学分</h3>
+            <p class="skill">长文表达 / 观察写作 / 个人议题公共化</p>
+            <p class="excerpt">文章从一次葬礼经验写起，将亲缘记忆、乡村仪式和死亡教育并置，讨论个体如何在日常生活中面对死亡、遗忘与告别。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/采访提纲：温秋雯春晚作品专访.docx">
+            <span class="type">采访提纲</span>
+            <h3>温秋雯春晚作品专访</h3>
+            <p class="skill">问题设计 / 信息挖掘 / 采访路径</p>
+            <p class="excerpt">提纲围绕纸雕艺术起点、春晚作品灵感、短周期执行难度、团队协作和华师学习经历展开，问题由创作经历逐步推进到文化传播意义。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/创意作品《执念刻度》.docx">
+            <span class="type">创意文本</span>
+            <h3>创意作品《执念刻度》</h3>
+            <p class="skill">故事设定 / 人物关系 / 可拍摄文本</p>
+            <p class="excerpt">以故事化结构组织人物动机和冲突推进，文本强调概念、情绪与可拍摄场景的对应关系。</p>
+            <span class="open">打开DOCX</span>
+          </a>
+
+          <a class="doc-card" href="assets/docs/创意作品《全员恶人》.pdf">
+            <span class="type">创意脚本</span>
+            <h3>创意作品《全员恶人》</h3>
+            <p class="skill">强设定 / 冲突推进 / 剧情短片</p>
+            <p class="excerpt">以强冲突和角色关系推进叙事，适合展示剧情向短视频创意、节奏控制和场景组织能力。</p>
+            <span class="open">打开PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
       <div class="container">
         <div>
           <p class="eyebrow">Contact</p>
@@ -887,14 +829,14 @@
         <div class="contact-links">
           <a href="tel:13925840535">13925840535</a>
           <a href="mailto:L2370106965@163.com">L2370106965@163.com</a>
-          <a href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">简历 PDF</a>
+          <a href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">简历PDF</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">© 2026 刘舒蕊 Portfolio. Built for GitHub Pages.</div>
+    <div class="container">© 2026 刘舒蕊作品集</div>
   </footer>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>刘舒蕊作品集 | 内容创意 / 影像表达 / 策划与文字</title>
-  <meta name="description" content="刘舒蕊作品集：视频作品、摄影作品、设计作品、PPT提案、广告文案、新闻采写与创意脚本。">
+  <title>刘舒蕊 | 海外商业化、产品原型与内容作品集</title>
+  <meta name="description" content="刘舒蕊作品集：海外商业化活动、互动产品原型、需求拆解与多语言协作、内容创作与传播成果。">
   <style>
     :root {
       --paper: #ffffff;
@@ -526,6 +526,76 @@
       section { padding: 54px 0; }
       .slide { flex-basis: 78%; }
     }
+
+    /* Featured work: image-led case studies above the original archive. */
+    .nav-links { gap: 15px; }
+    .nav-links a { white-space: nowrap; }
+    .nav-links .resume-link { border-radius: 6px; }
+    .brand span { font-size: 12px; }
+    .hero.feature-hero {
+      display: block; min-height: 0; width: 100%; border-top: 0;
+      padding: 76px 0 48px; background: #f2f6f5; color: #17272a;
+    }
+    .feature-hero h1 { max-width: 950px; font-size: clamp(42px, 5vw, 66px); }
+    .feature-hero .eyebrow { color: #346e66; }
+    .feature-hero .hero-copy { max-width: 790px; margin-top: 19px; color: #394b50; font-size: clamp(17px, 1.8vw, 21px); }
+    .feature-hero .hero-actions { margin-top: 24px; }
+    .feature-hero .button.primary { background: #1b5f57; border-color: #1b5f57; color: white; }
+    .feature-hero .button.secondary { background: transparent; border-color: #7a9894; color: #183b38; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-top: 20px; margin-top: 33px; border-top: 1px solid #cadbd7; }
+    .hero-stats span { font-size: 13px; color: #526469; }
+    .hero-stats strong { color: #174f49; font-size: 22px; margin-right: 7px; }
+    .feature-intro { background: #f5f7f5; }
+    .feature-intro .section-head { grid-template-columns: minmax(0,1fr) minmax(260px,.7fr); }
+    .capability-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+    .capability-grid article { border-top: 2px solid #1d6158; padding-top: 15px; }
+    .capability-grid small, .case-label { color: #a1512c; font-size: 12px; font-weight: 800; }
+    .capability-grid h3 { font-size: 19px; margin: 10px 0 8px; line-height: 1.35; }
+    .capability-grid p { color: var(--muted); font-size: 14px; margin: 0; }
+    .case-list { display: grid; gap: 70px; }
+    .case-story { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1fr); gap: 48px; align-items: start; padding-top: 26px; border-top: 1px solid var(--line); }
+    .case-story h3 { font-size: clamp(25px,3vw,37px); line-height: 1.2; margin: 12px 0 16px; }
+    .case-story p { margin: 0 0 14px; color: #38414a; font-size: 15px; }
+    .case-facts { margin: 23px 0 0; padding: 0; list-style: none; }
+    .case-facts li { border-top: 1px solid var(--line); padding: 11px 0; font-size: 14px; }
+    .case-facts b { display: inline-block; min-width: 66px; color: #17685f; }
+    .case-visual { width: 100%; margin: 0; overflow: hidden; background: #d9dedb; }
+    .case-visual img { width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: top; }
+    .case-visual.portrait-shot { width: min(100%, 340px); margin: 0 auto; }
+    .case-visual.portrait-shot img { max-height: 520px; object-fit: contain; }
+    .case-visual figcaption, .case-gallery figcaption { font-size: 12px; color: var(--muted); padding: 9px 0; }
+    .case-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 27px; }
+    .case-gallery figure { margin: 0; }
+    .case-gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+    .case-gallery .tall img { aspect-ratio: 3/4; object-fit: cover; }
+    .process { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); border-top: 1px solid #1b6158; border-bottom: 1px solid #1b6158; margin-top: 30px; }
+    .process div { padding: 20px 17px; border-right: 1px solid var(--line); }
+    .process div:last-child { border-right: 0; }
+    .process b { display: block; color: #a1512c; font-size: 13px; }
+    .process strong { display: block; margin-top: 8px; font-size: 17px; }
+    .process p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px; margin-top: 30px; }
+    .evidence-grid figure { margin: 0; }
+    .evidence-grid img { width: 100%; border: 1px solid var(--line); }
+    .evidence-grid figcaption { color: var(--muted); font-size: 13px; margin-top: 9px; }
+    .prototype-embed { width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); background: #fff; }
+    .prototype-actions { display: flex; gap: 12px; margin: 22px 0 0; flex-wrap: wrap; }
+    .archive-intro { margin: 0 0 25px; color: var(--muted); }
+    @media (max-width: 980px) {
+      .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .case-story { grid-template-columns: 1fr; gap: 22px; }
+      .process { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .hero.feature-hero { padding: 54px 0 42px; }
+      .feature-hero h1 { font-size: 42px; }
+      .feature-intro .section-head { grid-template-columns: 1fr; }
+      .capability-grid, .evidence-grid { grid-template-columns: 1fr; }
+      .case-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .case-story { gap: 16px; }
+      .process { grid-template-columns: 1fr; }
+      .process div { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
@@ -533,10 +603,13 @@
     <nav class="nav">
       <a class="brand" href="#top">
         <strong>刘舒蕊作品集</strong>
-        <span>内容创意 / 影像表达 / 策划与文字</span>
+        <span>海外商业化 / 产品与内容</span>
       </a>
       <div class="nav-links">
-        <a href="#video">视频</a>
+        <a href="#commercial">海外商业化</a>
+        <a href="#prototype">产品原型</a>
+        <a href="#workflow">文档与协作</a>
+        <a href="#video">其他作品</a>
         <a href="#visual">运营与成果</a>
         <a href="#deck">PPT提案</a>
         <a href="#writing">文字作品</a>
@@ -547,33 +620,76 @@
   </header>
 
   <main id="top">
-    <div class="container">
-      <section class="hero" aria-label="作品集首页">
-        <div>
-          <p class="eyebrow">Portfolio 2026</p>
-          <h1>把选题、影像、文案和数据，组织成可传播的内容作品。</h1>
-          <p class="hero-copy">华南师范大学传播学本科。具备选题策划、短视频制作、视觉审美、平台运营、案例拆解与文字采写能力，能够把信息、情绪和传播目标转化为完整内容作品。</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#video">查看视频作品</a>
-            <a class="button secondary" href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">打开简历PDF</a>
-          </div>
+    <section class="hero feature-hero" aria-label="刘舒蕊作品集首页">
+      <div class="container">
+        <p class="eyebrow">刘舒蕊 · PORTFOLIO / 2026</p>
+        <h1>刘舒蕊</h1>
+        <p class="hero-copy">海外活动运营、产品原型与内容策划。华南师范大学传播学本科，关注用户体验、跨团队协作与多语言项目落地。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#commercial">查看重点项目</a>
+          <a class="button secondary" href="assets/docs/华南师范大学 刘舒蕊 简历.pdf">简历 PDF</a>
         </div>
-        <aside class="hero-panel" aria-label="核心成果">
-          <div class="metric-grid">
-            <div class="metric"><strong>5000万+</strong><span>新闻短视频单条微博阅读</span></div>
-            <div class="metric"><strong>912万+</strong><span>个人短视频账号半年累计播放</span></div>
-            <div class="metric"><strong>60万+</strong><span>个人账号累计获赞</span></div>
-            <div class="metric"><strong>19篇</strong><span>参与产出推文与内容稿件</span></div>
-          </div>
-        </aside>
-      </section>
-    </div>
+        <div class="hero-stats" aria-label="简历中的项目表现">
+          <span><strong>4 个</strong>海外支付活动</span>
+          <span><strong>40 万+</strong>单活动最高流水</span>
+          <span><strong>95 万</strong>单活动页面浏览人数</span>
+          <span><strong>15%</strong>三个月社群规模增长</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-intro" id="approach">
+      <div class="container">
+        <div class="section-head"><h2>核心能力</h2><p>从活动策划到需求落地，再到数据复盘，以下项目展示相关实践。</p></div>
+        <div class="capability-grid">
+          <article><small>01 / CAMPAIGN</small><h3>活动运营</h3><p>参与海外活动的机制、资源排期、配置上线和效果复盘。</p></article>
+          <article><small>02 / PRODUCT</small><h3>产品表达</h3><p>制作交互原型，梳理页面状态、任务规则和需求字段。</p></article>
+          <article><small>03 / LOCALIZATION</small><h3>多语言协作</h3><p>整理英文及多语言文案，核对按钮、状态与时间信息。</p></article>
+          <article><small>04 / ANALYSIS</small><h3>数据复盘</h3><p>跟踪浏览、参与和社群表现，结合反馈调整内容与活动方案。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commercial">
+      <div class="container">
+        <div class="section-head"><h2>海外商业化项目</h2><p>展示海外活动的用户路径、页面机制与英文版本。项目指标见首页，以下为活动界面示例。</p></div>
+        <div class="case-list">
+          <article class="case-story">
+            <div><span class="case-label">CASE 01 / 收集与组队</span><h3>青山集卡活动</h3><p>以卡片收集、组队任务和奖励兑换串联参与路径。页面将任务进度、卡券余额和下一步操作集中呈现，降低规则理解成本。</p><ul class="case-facts"><li><b>机制</b>收集卡片 → 组队协作 → 完成任务 → 兑换奖励</li><li><b>重点</b>任务进度、奖励门槛与兑换状态</li></ul></div>
+            <figure class="case-visual portrait-shot"><img loading="lazy" src="assets/images/overseas-commercial/qingshan-tower-mobile.jpg" alt="青山集卡活动英文版移动端长图"><figcaption>青山集卡活动 · 英文移动端展示</figcaption></figure>
+          </article>
+          <article class="case-story">
+            <div><span class="case-label">CASE 02 / 周年活动</span><h3>周年组队与奖励活动</h3><p>围绕邀请好友、完成任务和抽取奖励三个阶段组织页面。英文版本重点核对参与条件、按钮状态和奖励说明，保持各阶段信息一致。</p><ul class="case-facts"><li><b>结构</b>邀请好友 / 活动任务 / 奖励抽取</li><li><b>重点</b>状态文案、任务反馈与奖励展示</li></ul></div>
+            <div><figure class="case-visual"><img loading="lazy" src="assets/images/overseas-commercial/anniversary-cover.jpg" alt="周年活动英文版主视觉与奖励展示"><figcaption>周年活动主视觉 · 英文版</figcaption></figure><div class="case-gallery"><figure><img loading="lazy" src="assets/images/overseas-commercial/anniversary-invite.jpg" alt="邀请好友页面"><figcaption>邀请好友</figcaption></figure><figure><img loading="lazy" src="assets/images/overseas-commercial/anniversary-tasks.jpg" alt="活动任务页面"><figcaption>任务进度</figcaption></figure><figure><img loading="lazy" src="assets/images/overseas-commercial/anniversary-rewards.jpg" alt="周年奖励页面"><figcaption>奖励抽取</figcaption></figure></div></div>
+          </article>
+          <article class="case-story">
+            <div><span class="case-label">CASE 03 / 付费与促活</span><h3>黑五与礼包活动</h3><p>通过组队、充值任务和分档奖励呈现活动权益。对齐充值门槛、活动时区、奖励数量和支付入口，减少多语言版本中的信息误差。</p><ul class="case-facts"><li><b>机制</b>充值任务 / 组队权益 / 奖励抽取</li><li><b>重点</b>门槛说明、进度反馈与奖励展示</li></ul></div>
+            <div class="case-gallery"><figure class="tall"><img loading="lazy" src="assets/images/overseas-commercial/black-friday-mobile.png" alt="黑五组队充值活动英文长图"><figcaption>黑五组队 · 英文版</figcaption></figure><figure class="tall"><img loading="lazy" src="assets/images/overseas-commercial/premium-gift-mobile.jpg" alt="礼包活动英文长图"><figcaption>礼包活动 · 英文版</figcaption></figure><figure class="tall"><img loading="lazy" src="assets/images/overseas-commercial/ocean-team-mobile.png" alt="海洋主题组队活动英文长图"><figcaption>海洋组队 · 英文版</figcaption></figure></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="band">
+      <div class="container">
+        <div class="section-head"><h2>交互原型</h2><p>《无明春山·六烽夜行》横版 H5 原型，展示活动规则、任务状态和组队交互。</p></div>
+        <div class="case-story"><div><span class="case-label">INTERACTIVE PROTOTYPE</span><h3>六烽夜行 H5 原型</h3><p>围绕登录、任务、组队和抽取设计连续交互。原型可切换页面并触发任务完成、火把增加、组队进度和奖励记录，用于讨论规则与验收路径。</p><ul class="case-facts"><li><b>内容</b>页面流程、任务状态与奖励反馈</li><li><b>形式</b>可交互 HTML 原型，非线上活动</li></ul><div class="prototype-actions"><a class="button primary" href="assets/prototypes/six-beacons.html" target="_blank" rel="noopener">打开交互原型 ↗</a></div></div><iframe class="prototype-embed" title="无明春山六烽夜行交互原型预览" src="assets/prototypes/six-beacons.html" loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head"><h2>需求与多语言文档</h2><p>需求表按页面模块记录组件、素材与交互说明；多语言表对应按钮、任务状态和活动文案。下方截图已模糊处理，仅展示文档结构。</p></div>
+        <div class="process"><div><b>01</b><strong>目标拆解</strong><p>确认用户动作、业务目标和指标口径</p></div><div><b>02</b><strong>规则与原型</strong><p>任务条件、进度、异常与奖励路径</p></div><div><b>03</b><strong>需求字段</strong><p>模块、组件、参考与验收条件</p></div><div><b>04</b><strong>多语核对</strong><p>按钮、时间、状态与本地化一致性</p></div><div><b>05</b><strong>上线复盘</strong><p>数据回收、问题归因与后续迭代</p></div></div>
+        <div class="evidence-grid"><figure><img loading="lazy" src="assets/images/overseas-commercial/requirements-sheet-public.jpg" alt="脱敏处理的活动需求工作表局部示例"><figcaption>活动需求示例：按页面模块列出组件、素材与验收要求（公开展示处理）</figcaption></figure><figure><img loading="lazy" src="assets/images/overseas-commercial/multilingual-sheet-public.jpg" alt="脱敏处理的多语言文案工作表局部示例"><figcaption>多语言工作表示例：不同语言的按钮、状态与活动文案对齐（公开展示处理）</figcaption></figure></div>
+      </div>
+    </section>
 
     <section class="directory">
       <div class="container">
         <div class="section-head">
-          <h2>能力概览</h2>
-          <p>围绕内容岗位常见工作场景，呈现从创意发想到执行落地、从视觉表达到账户运营、从资料分析到成稿输出的综合能力。</p>
+          <h2>其他作品目录</h2>
+          <p>保留影像、账号运营、策划提案与采写作品。重点项目见上方，下面按作品类型归档。</p>
         </div>
         <div class="directory-grid">
           <a class="directory-card" href="#video"><span>01</span><strong>视频作品</strong><small>创意 / 广告 / 宣传科普 / 新闻</small></a>
@@ -824,7 +940,7 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2>刘舒蕊</h2>
-          <p>现居广州，当前状态：立即到岗，一周五天。期待创意策划、广告内容、品牌传播与新媒体运营相关机会。</p>
+          <p>华南师范大学传播学本科，现居广州。可立即到岗、每周五天、连续实习六个月。关注海外商业化、产品运营与内容策划相关机会。</p>
         </div>
         <div class="contact-links">
           <a href="tel:13925840535">13925840535</a>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>组队闯春山，赢限定好礼 — H5横版原型</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #d8d8d8;
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+    overflow: hidden;
+  }
+  .stage {
+    position: absolute;
+    width: 1280px; height: 720px;
+    background: #fff;
+    transform-origin: 0 0;
+    padding: 20px 30px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 44px; margin-bottom: 18px; flex: none;
+  }
+  .logo {
+    width: 128px; height: 36px; border: 1px solid #b5b5b5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #666; letter-spacing: .5px;
+  }
+  .top-right { display: flex; align-items: center; gap: 12px; }
+  .chip {
+    height: 32px; padding: 0 16px; border: 1px solid #b5b5b5; background: #fff;
+    font-size: 12px; color: #444; letter-spacing: .5px; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+  }
+  .chip:hover { background: #f4f4f4; }
+  .avatar {
+    width: 32px; height: 32px; border: 1px solid #1a1a1a; border-radius: 50%;
+    background: #fafafa; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #999;
+  }
+
+  /* ---------- 主体 ---------- */
+  .main { display: flex; gap: 28px; flex: 1; min-height: 0; }
+
+  .kv {
+    width: 300px; flex: none;
+    border: 1px dashed #b8b8b8;
+    display: flex; align-items: center; justify-content: center;
+    background: #fdfdfd;
+  }
+  .kv-title { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .kv-title span { font-size: 74px; font-weight: 900; line-height: 1; color: #1a1a1a; }
+  .kv-line { width: 64px; height: 3px; background: #d9b400; margin: 26px auto 14px; }
+  .kv-sub { font-size: 12px; color: #b08a12; letter-spacing: 7px; padding-left: 7px; }
+
+  .content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+  /* ---------- 封面 ---------- */
+  .cover-pane {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+  }
+  .cover-pane .kicker { font-size: 12px; color: #b08a12; letter-spacing: 5px; margin-bottom: 16px; }
+  .cover-pane h2 { font-size: 40px; font-weight: 800; letter-spacing: 4px; line-height: 1.35; margin-bottom: 14px; }
+  .cover-pane h2 em { font-style: normal; color: #c08a00; }
+  .title-rule { width: 68px; height: 3px; background: #d9b400; margin: 4px auto 18px; }
+  .cover-pane .time { font-size: 13px; color: #8a8a8a; margin-bottom: 18px; letter-spacing: .5px; }
+  .cover-pane .lead { font-size: 12.5px; color: #7e7e7e; line-height: 1.9; margin-bottom: 30px; }
+  .cover-pane .note { margin-top: 18px; font-size: 11.5px; color: #aaa; }
+
+  .btn-main {
+    width: 260px; height: 56px; border: 1px solid #d9b400; background: #ffd84d;
+    font-size: 17px; font-weight: 700; letter-spacing: 4px; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-main:hover { background: #ffcf1f; }
+  .btn-main:active { transform: translateY(1px); }
+
+  /* ---------- Tab ---------- */
+  .app-pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; gap: 12px; height: 54px; flex: none; margin-bottom: 16px; }
+  .tab {
+    flex: 1; border: 1px solid #d2d2d2; background: #fbfbfb;
+    font-size: 16px; color: #8a8a8a; letter-spacing: 2px; cursor: pointer;
+    font-family: inherit; transition: all .2s ease;
+  }
+  .tab:hover { background: #f4f4f4; }
+  .tab.active { border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; font-weight: 700; }
+
+  .panel {
+    flex: 1; border: 1px solid #cfcfcf; padding: 22px 26px;
+    position: relative; min-height: 0; overflow: hidden;
+  }
+  .page { display: none; height: 100%; }
+  .page.on { display: flex; flex-direction: column; }
+
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; flex: none;
+  }
+  .panel-head h3 { font-size: 17px; letter-spacing: 1px; }
+  .count {
+    display: flex; align-items: center; gap: 7px;
+    border: 1px solid #cfcfcf; padding: 5px 12px; font-size: 12px; color: #666;
+  }
+  .count b { font-size: 17px; color: #c08a00; font-weight: 700; }
+
+  /* ---------- 页面1 组队 ---------- */
+  .squad { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .squad h4 { font-size: 23px; font-weight: 800; letter-spacing: 2px; margin-bottom: 9px; }
+  .squad .tip {
+    font-size: 12px; color: #7e7e7e; border: 1px solid #e4e4e4; background: #fbfbfb;
+    padding: 6px 18px; margin-bottom: 16px;
+  }
+  .slots {
+    width: 100%; border: 1px solid #e4e4e4; display: flex; justify-content: center;
+    gap: 78px; padding: 20px 0 16px; flex: 1; align-items: center;
+  }
+  .slot { width: 110px; text-align: center; }
+  .slot .ring {
+    width: 68px; height: 68px; border-radius: 50%; border: 1px solid #cfcfcf;
+    margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #c4c4c4; font-weight: 300; transition: all .3s ease;
+    background: #fff;
+  }
+  .slot.filled .ring { border-color: #d9b400; background: #fff8e1; color: #c08a00; font-size: 15px; }
+  .slot .lbl { font-size: 12px; color: #9a9a9a; }
+  .slot .lbl b { color: #555; }
+
+  .ladder { width: 100%; margin-top: 12px; text-align: center; flex: none; }
+  .ladder .lt { font-size: 11.5px; color: #8a8a8a; margin-bottom: 8px; }
+  .ladder-track { display: flex; align-items: center; justify-content: center; width: 420px; margin: 0 auto; }
+  .lnode { width: 26px; height: 26px; border-radius: 50%; background: #ededed; border: 1px solid #dcdcdc; flex: none; }
+  .lnode.on { background: #ffd84d; border-color: #d9b400; }
+  .lstick { flex: 1; height: 1px; background: #e2e2e2; }
+  .lstick.on { background: #d9b400; }
+
+  .invite-btn {
+    width: 260px; height: 46px; margin: 14px auto 0; border: 1px solid #1a1a1a;
+    background: #fff; font-size: 15px; font-weight: 700; letter-spacing: 3px;
+    cursor: pointer; font-family: inherit; flex: none;
+  }
+  .invite-btn:hover { background: #f7f7f7; }
+  .invite-btn:disabled { border-color: #dcdcdc; color: #b5b5b5; cursor: default; background: #fafafa; }
+
+  /* ---------- 页面2 任务 ---------- */
+  .ridge-scene { flex: none; margin: -4px 0 8px; }
+  .ridge-svg { width: 100%; height: auto; display: block; }
+
+  .trail { stroke: #e6e6e6; stroke-width: 3; fill: none; stroke-dasharray: 6 8; stroke-linecap: round; }
+  .tower { transition: all .4s ease; }
+  .tower .body { fill: #eeeeee; stroke: #c9c9c9; stroke-width: 1.2; }
+  .tower .top  { fill: #e3e3e3; stroke: #c9c9c9; stroke-width: 1.2; }
+  .tower .base { fill: #e3e3e3; stroke: #c9c9c9; stroke-width: 1.2; }
+  .tower .fire { fill: #b8605a; }
+  .tower .halo { opacity: 0; transition: opacity .4s ease; }
+  .tower .cap  { font-size: 11px; fill: #9a9a9a; text-anchor: middle; }
+  .tower .num  { font-size: 9.5px; fill: #bdbdbd; text-anchor: middle; }
+  .tower.lit .body { fill: #ffe89b; stroke: #d9a800; }
+  .tower.lit .top  { fill: #fff0bf; stroke: #d9a800; }
+  .tower.lit .base { fill: #ffd84d; stroke: #d9a800; }
+  .tower.lit .fire { fill: #ffb800; }
+  .tower.lit .halo { opacity: 1; }
+  .tower.lit .cap  { fill: #b08a12; }
+  .tower.lit .num  { fill: #c08a00; }
+
+  .task-grid { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; min-height: 0; }
+  .tcard {
+    border: 1px solid #e6e6e6; padding: 11px 10px; display: flex; flex-direction: column;
+    transition: all .3s ease;
+  }
+  .tcard .no {
+    width: 22px; height: 22px; border-radius: 50%; border: 1px solid #d6d6d6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9.5px; color: #a0a0a0; margin-bottom: 8px; flex: none;
+  }
+  .tcard .name { font-size: 11.5px; font-weight: 600; line-height: 1.4; margin-bottom: 5px; }
+  .tcard .cond { font-size: 9.5px; color: #9a9a9a; line-height: 1.55; }
+  .tcard .gain { flex: 1; font-size: 10px; color: #b08a12; margin: 8px 0; }
+  .tcard .act {
+    width: 100%; height: 26px; border: 1px solid #c4c4c4; background: #fff;
+    font-size: 10.5px; color: #444; cursor: pointer; font-family: inherit; flex: none;
+  }
+  .tcard .act:hover { background: #f7f7f7; }
+  .tcard.done { background: #fffdf5; border-color: #f0e0b0; }
+  .tcard.done .no { background: #ffd84d; border-color: #d9b400; color: #7a5c00; font-weight: 700; }
+  .tcard.done .name { color: #b08a12; }
+  .tcard.done .act { border-color: #e8d6a8; background: #fff8e1; color: #b08a12; cursor: default; }
+
+  /* ---------- 页面3 抽奖 ---------- */
+  .prize-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .pcard { border: 1px solid #e0e0e0; display: flex; flex-direction: column; height: 100%; }
+  .pcard .thumb {
+    flex: 1; min-height: 140px; background: #f4f4f4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #a8a8a8; letter-spacing: 1px;
+  }
+  .pcard.top .thumb { background: #fff6dd; color: #b58f1a; border-bottom: 1px solid #f0e0b0; }
+  .pcard .meta { padding: 11px 13px 13px; }
+  .pcard .meta .t { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .pcard .meta .r { font-size: 11px; color: #a5a5a5; }
+  .pcard.top .meta .t { color: #a97e00; }
+
+  .p3-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; flex: none; }
+  .p3-foot .left { font-size: 12px; color: #8a8a8a; }
+  .p3-foot .left b { font-size: 20px; color: #c08a00; }
+  .btn-draw {
+    width: 240px; height: 52px; border: 1px solid #d9b400; background: #ffd84d;
+    font-size: 16px; font-weight: 700; letter-spacing: 3px; cursor: pointer; font-family: inherit;
+  }
+  .btn-draw:hover { background: #ffcf1f; }
+  .btn-draw:active { transform: translateY(1px); }
+  .p3-foot .right { display: flex; gap: 16px; font-size: 11.5px; color: #999; }
+  .p3-foot .right span { cursor: pointer; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+  .p3-foot .right span:hover { color: #555; }
+
+  /* ---------- 弹层 ---------- */
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    display: none; align-items: center; justify-content: center; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-inner {
+    background: #fff; width: 760px; max-height: 80vh; overflow-y: auto;
+    padding: 28px 30px; position: relative;
+  }
+  .modal-inner h3 { font-size: 17px; margin-bottom: 14px; letter-spacing: 1px; }
+  .modal-inner p { font-size: 12.5px; line-height: 1.9; color: #555; margin-bottom: 7px; }
+  .modal-inner p b { color: #1a1a1a; }
+  .modal-close {
+    position: absolute; top: 16px; right: 18px; border: none; background: none;
+    font-size: 22px; color: #999; cursor: pointer; line-height: 1;
+  }
+
+  .toast {
+    position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) scale(.94);
+    background: rgba(26,26,26,.92); color: #ffd84d; font-size: 15px; letter-spacing: 2px;
+    padding: 16px 28px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 10;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <header class="topbar">
+    <div class="logo">游戏LOGO</div>
+    <div class="top-right">
+      <button class="chip" onclick="openRules()">活动规则</button>
+      <button class="chip">DOWNLOAD</button>
+      <div class="avatar">YOU</div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <aside class="kv">
+      <div>
+        <div class="kv-title" style="font-size: 120px !important;">
+          <span></span><span></span><span></span><span style="font-size: 120px !important;"></span>
+        </div>
+        <div class="kv-line"></div>
+        <div class="kv-sub">无 明 春 山</div>
+      </div>
+    </aside>
+
+    <section class="content">
+
+      <!-- 封面 -->
+      <div class="cover-pane" id="coverPane">
+        <p class="kicker">江 南 版 本 · 限 时 活 动</p>
+        <h2>组队闯春山<br><em>赢限定好礼</em></h2>
+        <div class="title-rule"></div>
+        <p class="time">活动时间：2026.11.07 – 12.04（UTC+8）</p>
+        <p class="lead">击退各地镇守，点亮一路烽火<br>火把越多，抽得越多</p>
+        <button class="btn-main" id="loginBtn">立即登录</button>
+        <p class="note">登录并绑定角色后，可参与组队集结与活跃任务</p>
+      </div>
+
+      <!-- Tab 主界面 -->
+      <div class="app-pane" id="appPane" style="display:none">
+        <nav class="tabs">
+          <button class="tab active" data-p="1">组队集结</button>
+          <button class="tab" data-p="2">活跃任务</button>
+          <button class="tab" data-p="3">火把抽奖</button>
+        </nav>
+
+        <div class="panel">
+
+          <!-- 页面1 组队 -->
+          <div class="page page1 on" data-page="1">
+            <div class="squad">
+              <h4>组队闯山 · 共赴六烽</h4>
+              <p class="tip">闯过的关越多，同行的伙伴越多，队伍最多三人</p>
+
+              <div class="slots" id="slots">
+                <div class="slot filled" data-s="0"><div class="ring">你</div><div class="lbl">队长 <b>· 本人</b></div></div>
+                <div class="slot" data-s="1"><div class="ring">+</div><div class="lbl">同行 <b>· 待入列</b></div></div>
+                <div class="slot" data-s="2"><div class="ring">+</div><div class="lbl">同行 <b>· 待入列</b></div></div>
+              </div>
+
+              <div class="ladder">
+                <p class="lt">队伍进度</p>
+                <div class="ladder-track">
+                  <div class="lnode on" data-n="0"></div>
+                  <div class="lstick"></div>
+                  <div class="lnode" data-n="1"></div>
+                  <div class="lstick"></div>
+                  <div class="lnode" data-n="2"></div>
+                </div>
+              </div>
+
+              <button class="invite-btn" id="inviteBtn">分 享 活 动 页</button>
+            </div>
+          </div>
+
+          <!-- 页面2 活跃任务 -->
+          <div class="page page2" data-page="2">
+            <div class="panel-head">
+              <h3>活跃任务<span style="font-size:11.5px;color:#a5a5a5;font-weight:400;letter-spacing:0;margin-left:10px">击退六地镇守，点亮六烽</span></h3>
+              <div class="count">火把 <b id="cnt2">0</b></div>
+            </div>
+
+            <div class="ridge-scene">
+              <svg class="ridge-svg" viewBox="0 0 852 222">
+                <path class="trail" d="M40,168 C130,160 155,138 226,128 C300,118 325,96 398,86 C470,76 495,56 566,46 C640,36 690,30 770,26"></path>
+
+                <g class="tower" data-i="0" transform="translate(66,168)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">马明王庙</text><text class="num" y="33">蚕会</text>
+                </g>
+
+                <g class="tower" data-i="1" transform="translate(185,146)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">北高峰</text><text class="num" y="33">山匪</text>
+                </g>
+
+                <g class="tower" data-i="2" transform="translate(305,120)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">桑榆村</text><text class="num" y="33">春娘像</text>
+                </g>
+
+                <g class="tower" data-i="3" transform="translate(428,92)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">雾谷</text><text class="num" y="33">巨茧</text>
+                </g>
+
+                <g class="tower" data-i="4" transform="translate(552,58)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">隐雾之下</text><text class="num" y="33">蚕头护卫</text>
+                </g>
+
+                <g class="tower" data-i="5" transform="translate(678,34)">
+                  <circle class="halo" cx="0" cy="-38" r="27" fill="#ffd84d" fill-opacity="0.16" opacity="0"></circle>
+                  <path class="body" d="M-9,-4 L9,-4 L6,-30 L-6,-30 Z"></path>
+                  <path class="top" d="M-9,-30 h4 v-5 h4 v5 h4 v-5 h4 v5 h-16 Z"></path>
+                  <rect class="base" x="-15" y="0" width="30" height="5"></rect>
+                  <circle class="fire" cx="0" cy="-41" r="4"></circle>
+                  <text class="cap" y="19">春蚕山庄</text><text class="num" y="33">徐庄主</text>
+                </g>
+
+                <text x="752" y="24" style="font-size:10.5px;fill:#c9c9c9">山门</text><text x="752" y="38" style="font-size:10px;fill:#c9c9c9">镇守·蚕母</text>
+              </svg>
+            </div>
+
+            <div class="task-grid" id="taskGrid"></div>
+          </div>
+
+          <!-- 页面3 抽奖 -->
+          <div class="page page3" data-page="3">
+            <div class="panel-head">
+              <h3>火把抽奖</h3>
+              <div class="count">火把 <b id="cnt3">0</b></div>
+            </div>
+
+            <div class="prize-grid">
+              <div class="pcard top">
+                <div class="thumb">限定外观</div>
+                <div class="meta"><div class="t">头奖</div><div class="r">概率 0.5%</div></div>
+              </div>
+              <div class="pcard">
+                <div class="thumb">数字礼品卡</div>
+                <div class="meta"><div class="t">进阶</div><div class="r">概率 10%</div></div>
+              </div>
+              <div class="pcard">
+                <div class="thumb">消耗道具</div>
+                <div class="meta"><div class="t">日常</div><div class="r">概率 59.5%</div></div>
+              </div>
+              <div class="pcard">
+                <div class="thumb">必得奖励</div>
+                <div class="meta"><div class="t">保底</div><div class="r">每 3 次必出进阶及以上</div></div>
+              </div>
+            </div>
+
+            <div class="p3-foot">
+              <div class="left">剩余 <b id="cnt4">0</b> 支火把</div>
+              <button class="btn-draw" id="drawBtn">点 燃 火 把</button>
+              <div class="right">
+                <span onclick="openRules()">中奖概率</span>
+                <span onclick="openWins()">我的奖励</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- 规则弹层 -->
+<div class="modal" id="rulesModal">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeRules()">×</button>
+    <h3>活动规则</h3>
+    <p><b>活动时间：</b>2026 年 11 月 7 日 – 12 月 4 日（UTC+8）</p>
+    <p><b>活动对象：</b>《燕云十六声》海外地区全体玩家</p>
+    <p><b>1. 登录活动页并绑定角色：</b>玩家在活动页完成 SDK 登录并绑定游戏角色，可获得 1 支火把，每个角色限 1 次。</p>
+    <p><b>2. 累计登录游戏：</b>活动期间累计登录游戏满 3 天，每天登录可获得 1 支火把，最多 3 次。</p>
+    <p><b>3. NetEase Games Club 任意额度充值：</b>通过活动页【前往充值】跳转至 NetEase Games Club 完成任意额度充值，可获得 1 支火把，活动期间最多 1 次。</p>
+    <p><b>4. 累计充值：</b>活动期间通过活动页跳转至 NetEase Games Club 完成充值，实际累计充值金额每满 4.99 美元可获得 1 支火把，最多 28 次。充值赠送、返利及优惠部分不计入累计；同一账号下不同角色的实际充值金额合并计算。</p>
+    <p><b>5. 分享活动页：</b>玩家在活动页点击分享按钮，将活动页分享至社媒，可获得 1 支火把，活动期间最多 1 次。</p>
+    <p><b>6. 关注官方 Discord：</b>玩家通过活动页跳转并关注《燕云十六声》官方 Discord 服务器，返回活动页确认关注状态后，可获得 1 支火把，活动期间最多 1 次。</p>
+    <p><b>7. 点亮全部烽火奖励：</b>活动页山道共设有六座烽火，对应上述六项任务。每完成一项任务点亮一座；六座全部点亮后山道通明，额外赠送 3 支火把，活动期间最多 1 次。</p>
+    <p><b>8. 火把抽奖：</b>每消耗 1 支火把，可在活动奖池中获得 1 份奖励。获得结果及奖励领取状态可在活动页面的「我的奖励」中查询。火把不按日清零，未使用的火把将在 2026 年 12 月 4 日活动结束后失效。</p>
+    <p><b>奖励领取：</b>游戏内道具将在 30 个工作日内发送至绑定角色的游戏内邮箱；数字礼品卡将发送至玩家登记的邮箱；实物奖励需获得者在通知后 90 日内提交有效收货信息，逾期视为放弃。</p>
+    <p><b>活动须知：</b>每个账号活动期间最多可获得 38 支火把：登录绑定 1、累计登录 3、任意额度充值 1、累计充值最多 28、分享 1、关注 Discord 1、点亮全部烽火 3。分享与关注任务需在活动页内完成并回跳确认；通过批量注册、模拟器批量操作等异常方式获取的火把不计入。</p>
+  </div>
+</div>
+
+<!-- 奖励记录弹层 -->
+<div class="modal" id="winsModal">
+  <div class="modal-inner" style="width:520px">
+    <button class="modal-close" onclick="closeWins()">×</button>
+    <h3>我的奖励</h3>
+    <div id="winsBody"><p style="color:#aaa">暂无记录</p></div>
+  </div>
+</div>
+
+<script>
+  /* ---------- 画布自适应 ---------- */
+  var stage = document.getElementById('stage');
+  function fitStage() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = ((window.innerWidth - 1280 * s) / 2) + 'px';
+    stage.style.top = ((window.innerHeight - 720 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  /* ---------- 数据 ---------- */
+  var tasks = [
+    { name: '登录活动页并绑定角色', cond: '每角色限 1 次', gain: 1, label: '火把 +1' },
+    { name: '累计登录游戏满 3 天', cond: '每天登录 +1，最多 3 次', gain: 3, label: '火把 +3' },
+    { name: 'NetEase Games Club 任意额度充值', cond: '活动期间最多 1 次', gain: 1, label: '火把 +1' },
+    { name: '累计充值', cond: '实际每满 4.99 美元 +1，最多 28 次', gain: 28, label: '火把 +28' },
+    { name: '分享活动页至社媒', cond: '活动期间最多 1 次', gain: 1, label: '火把 +1' },
+    { name: '关注官方 Discord', cond: '回跳确认后 +1，最多 1 次', gain: 1, label: '火把 +1' }
+  ];
+  var done = [false, false, false, false, false, false];
+  var draws = 0;
+  var bonusGiven = false;
+  var wins = [];
+
+  /* ---------- 渲染任务卡 ---------- */
+  var gridEl = document.getElementById('taskGrid');
+  tasks.forEach(function (t, i) {
+    var card = document.createElement('div');
+    card.className = 'tcard';
+    card.dataset.i = i;
+    card.innerHTML =
+      '<div class="no">0' + (i + 1) + '</div>' +
+      '<div class="name">' + t.name + '</div>' +
+      '<div class="cond">' + t.cond + '</div>' +
+      '<div class="gain">' + t.label + '</div>' +
+      '<button class="act">进行中</button>';
+    card.querySelector('.act').addEventListener('click', function () { completeTask(i); });
+    gridEl.appendChild(card);
+  });
+
+  /* ---------- 交互 ---------- */
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.classList.remove('show'); }, 1700);
+  }
+
+  function litCount() {
+    var n = 0;
+    for (var i = 0; i < done.length; i++) if (done[i]) n++;
+    return n;
+  }
+
+  function refresh() {
+    var lit = litCount();
+
+    document.getElementById('cnt2').textContent = draws;
+    document.getElementById('cnt3').textContent = draws;
+    document.getElementById('cnt4').textContent = draws;
+
+    document.querySelectorAll('.tcard').forEach(function (card) {
+      var i = parseInt(card.dataset.i, 10);
+      var btn = card.querySelector('.act');
+      card.classList.toggle('done', done[i]);
+      btn.textContent = done[i] ? '已完成' : '进行中';
+    });
+
+    document.querySelectorAll('.tower').forEach(function (tw) {
+      var i = parseInt(tw.getAttribute('data-i'), 10);
+      tw.classList.toggle('lit', done[i]);
+      var num = tw.querySelector('.num');
+      if (num) {
+        if (!num.dataset.orig) num.dataset.orig = num.textContent;
+        num.textContent = done[i] ? '已镇' : num.dataset.orig;
+      }
+    });
+
+    /* 队伍：闯过 3 关来一人，5 关来第二人 */
+    var teamLv = lit >= 5 ? 2 : (lit >= 3 ? 1 : 0);
+    document.querySelectorAll('.slot').forEach(function (slot) {
+      var i = parseInt(slot.dataset.s, 10);
+      var filled = i <= teamLv;
+      slot.classList.toggle('filled', filled);
+      var ring = slot.querySelector('.ring');
+      var lbl = slot.querySelector('.lbl');
+      if (i === 0) return;
+      ring.textContent = filled ? '友' : '+';
+      lbl.innerHTML = filled ? '同行 <b>· 已入列</b>' : '同行 <b>· 待入列</b>';
+    });
+    document.querySelectorAll('.lnode').forEach(function (n) {
+      var i = parseInt(n.dataset.n, 10);
+      n.classList.toggle('on', i <= teamLv);
+    });
+    var sticks = document.querySelectorAll('.lstick');
+    sticks.forEach(function (s, i) { s.classList.toggle('on', i < teamLv); });
+
+    var invBtn = document.getElementById('inviteBtn');
+    invBtn.disabled = done[4];
+    invBtn.textContent = done[4] ? '已 分 享' : '分 享 活 动 页';
+  }
+
+  function completeTask(i) {
+    if (done[i]) return;
+    done[i] = true;
+    draws += tasks[i].gain;
+    showToast('任务完成 · 火把 +' + tasks[i].gain);
+
+    if (litCount() === 6 && !bonusGiven) {
+      bonusGiven = true;
+      draws += 3;
+      setTimeout(function () { showToast('六烽尽燃 · 山道通明，火把 +3'); }, 1750);
+    }
+    refresh();
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', function () {
+    document.getElementById('coverPane').style.display = 'none';
+    document.getElementById('appPane').style.display = 'flex';
+    showToast('登录成功');
+  });
+
+  document.getElementById('inviteBtn').addEventListener('click', function () {
+    if (done[4]) { showToast('本次已分享过'); return; }
+    done[4] = true;
+    draws += 1;
+    showToast('分享成功 · 火把 +1');
+    if (litCount() === 6 && !bonusGiven) { bonusGiven = true; draws += 3; }
+    refresh();
+  });
+
+  document.getElementById('drawBtn').addEventListener('click', function () {
+    if (draws <= 0) { showToast('暂无火把，先去完成任务'); return; }
+    draws -= 1;
+    var pool = ['长鸣玉 ×50', '素裳染 ×1', '金妙音石·绝尘 ×1', '数字礼品卡 ×1', '限定外观 ×1'];
+    var p = pool[Math.floor(Math.random() * pool.length)];
+    wins.unshift(p);
+    showToast('火把照到：' + p);
+    refresh();
+  });
+
+  /* ---------- 页面切换 ---------- */
+  function switchPage(n) {
+    document.getElementById('coverPane').style.display = 'none';
+    document.getElementById('appPane').style.display = 'flex';
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.p == n);
+    });
+    document.querySelectorAll('.page').forEach(function (p) {
+      p.classList.toggle('on', p.dataset.page == n);
+    });
+    if (history.replaceState) history.replaceState(null, '', '#p' + n);
+  }
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { switchPage(t.dataset.p); });
+  });
+
+  function openRules() { document.getElementById('rulesModal').classList.add('show'); }
+  function closeRules() { document.getElementById('rulesModal').classList.remove('show'); }
+
+  function openWins() {
+    var body = document.getElementById('winsBody');
+    if (!wins.length) {
+      body.innerHTML = '<p style="color:#aaa">暂无记录</p>';
+    } else {
+      body.innerHTML = wins.map(function (w) {
+        return '<p><b>' + w + '</b>　<span style="color:#aaa">已发放</span></p>';
+      }).join('');
+    }
+    document.getElementById('winsModal').classList.add('show');
+  }
+  function closeWins() { document.getElementById('winsModal').classList.remove('show'); }
+
+  /* 演示：地址后加 #lit 可看到六烽全亮的状态 */
+  if (location.hash.indexOf('lit') > -1) {
+    for (var i = 0; i < done.length; i++) done[i] = true;
+    draws = 38;
+  }
+
+  refresh();
+
+  var hh = location.hash.replace('#', '');
+  if (hh.indexOf('p1') > -1) switchPage(1);
+  else if (hh.indexOf('p2') > -1) switchPage(2);
+  else if (hh.indexOf('p3') > -1) switchPage(3);
+</script>
+
+
+</body></html>
